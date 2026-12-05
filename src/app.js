@@ -272,7 +272,7 @@ const quitEnv=r=>!!ultMarca(r,/Confirmação de quitação enviada/,/Confirmaç�
 function txtQuit(r){const dias=Math.round((parse(r.data)-parse(today()))/864e5),wd=tc(WDX[parse(r.data).getDay()]);
  const fim=dias===0?'Nos vemos hoje!':dias===1?'Nos vemos amanhã!':`Nos vemos ${parse(r.data).getDay()===6||parse(r.data).getDay()===0?'no':'na'} ${wd.toLowerCase()}, ${br(r.data).slice(0,5)}!`;
  return['🔥 *EVENTO 100% QUITADO E CONFIRMADO!* 🔥','',`Olá, ${tc(r.cliente).split(' ')[0]}! 😃🥩`,'','Passando para confirmar que recebemos o pagamento e que seu evento está *100% quitado e oficialmente confirmado* em nossa agenda! ✅','',
-  'A partir de agora, pode ficar tranquilo(a): a organização e a comida ficam por nossa conta. ❤️‍🔥','',`📅 *${wd}, ${br(r.data)}* é o grande dia!`,`🍽️ ${r.turno==='JANTAR'?'Jantar':'Almoço'} servido das ${horario(r).replace(' às ',' às ')}`,'',
+  'A partir de agora, pode ficar tranquilo(a): a organização e a comida ficam por nossa conta. ❤️‍🔥','',`📅 *${wd}, ${br(r.data)}* é o grande dia!`,`🍽️ Horário de serviço: ${horario(r)}`,'',
   `Nossa equipe estará no local entre *${CHEGADA[r.turno]||CHEGADA['ALMOÇO']}* para iniciarmos a montagem e deixarmos tudo preparado para receber seus convidados.`,'','Será um prazer fazer parte desse momento! 🥩🔥','',fim,'','*Churrasco Top* — Vem viver essa experiência. ❤️‍🔥'].join('\n')}
 function saud(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
 function txtCob(r){const c8=Number(r.cri48)||0,c3=Number(r.cri03)||0,ad=Math.max(0,(Number(r.qtd)||0)-c8-c3),sd=Math.max(0,saldo(r)),pg=pago(r);
