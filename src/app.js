@@ -276,7 +276,7 @@ function txtQuit(r){const dias=Math.round((parse(r.data)-parse(today()))/864e5),
   `Nossa equipe estará no local entre *${CHEGADA[r.turno]||CHEGADA['ALMOÇO']}* para iniciarmos a montagem e deixarmos tudo preparado para receber seus convidados.`,'','Será um prazer fazer parte desse momento! 🥩🔥','',fim,'','*Churrasco Top* — Vem viver essa experiência. ❤️‍🔥'].join('\n')}
 function saud(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
 function txtCob(r){const c8=Number(r.cri48)||0,c3=Number(r.cri03)||0,ad=Math.max(0,(Number(r.qtd)||0)-c8-c3),sd=Math.max(0,saldo(r)),pg=pago(r);
- const m1=[`Olá, ${tc(r.cliente).split(' ')[0]}! ${saud()}! 😃🔥`,'','Está chegando o grande dia do seu evento! 🎉',`📅 ${tc(dx(r.data))} · ${r.turno==='JANTAR'?'Jantar':'Almoço'} (${horario(r)})`,`👥 ${ad} adulto${ad===1?'':'s'}${c8?` + ${c8} criança${c8>1?'s':''}`:''} · ${prN(r.prato)}`,'',
+ const m1=[`Olá, ${tc(r.cliente).split(' ')[0]}! ${saud()}! 😃🔥`,'','Está chegando o grande dia do seu evento! 🎉',`📅 ${tc(dx(r.data))}`,`🍽️ Horário de serviço: ${horario(r)}`,`👥 ${ad} adulto${ad===1?'':'s'}${c8?` + ${c8} criança${c8>1?'s':''}`:''} · ${prN(r.prato)}`,'',
   'Estamos muito felizes em fazer parte desse momento e já estamos nos preparando para entregar a experiência Churrasco Top. ❤️','','Para darmos continuidade à produção e à organização final do seu evento, segue o valor referente à última parcela:','',
   `💰 *Valor para quitação: ${brl(sd)}*`,`(valor total ${brl(total(r))} · entrada já recebida ${brl(pg)} ✅)`,`📆 *Prazo: até ${dx(prazo(r.data))}* — 1 dia útil antes do evento`,'','🔑 *PIX (CNPJ) — Buffet Churrasco Top*','A chave vai na próxima mensagem, é só copiar. 👇'].join('\n');
  const m2=cfg.pix||'34.911.401/0001-15';
