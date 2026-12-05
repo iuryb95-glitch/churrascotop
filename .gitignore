@@ -1,0 +1,15 @@
+node_modules
+dist
+.vercel
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# dados de clientes: nunca vão para o GitHub
+data/
+*.xlsx
+
+# configurações locais
+.claude/settings.local.json

@@ -1,0 +1,22 @@
+{
+  "name": "agenda-buffet-churrasco-top",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "start": "node server.js",
+    "importar": "node scripts/importar-excel.js",
+    "enviar-supabase": "node scripts/enviar-supabase.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
