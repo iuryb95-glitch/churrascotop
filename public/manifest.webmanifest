@@ -1,0 +1,22 @@
+{
+  "name": "Agenda Buffet Churrasco Top",
+  "short_name": "Churrasco Top",
+  "description": "Agenda, eventos, cozinha, compras e financeiro do Buffet Churrasco Top.",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a2420",
+  "theme_color": "#2a2420",
+  "icons": [
+    { "src": "/img/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agenda", "url": "/#agenda", "icons": [{ "src": "/img/pwa-192.png", "sizes": "192x192" }] },
+    { "name": "Compras", "url": "/#compras", "icons": [{ "src": "/img/pwa-192.png", "sizes": "192x192" }] }
+  ]
+}

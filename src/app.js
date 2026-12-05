@@ -552,3 +552,10 @@ db.doc('config/adicionais').onSnapshot(s=>{if(s.exists&&Array.isArray(s.data().i
  db.collection('reservas').onSnapshot(s=>{RS=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>typeof r.data==='string');merge();if(!s.metadata.fromCache){loaded=true;clearTimeout(timer);if(canWrite)note('')}render();syncLanc();
 },e=>{clearTimeout(timer);note(e&&e.code==='revoked'?'O acesso a esta agenda mudou.':'Não foi possível carregar a agenda agora.')})})();
 }
+
+// PWA: guarda o aplicativo no aparelho e oferece "Instalar aplicativo" quando o navegador permite
+if('serviceWorker' in navigator&&import.meta.env.PROD)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+{let pedido=null;const bt=document.getElementById('instalar');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;bt.hidden=false});
+ addEventListener('appinstalled',()=>{pedido=null;bt.hidden=true});
+ bt.onclick=async()=>{if(!pedido)return;pedido.prompt();await pedido.userChoice.catch(()=>{});pedido=null;bt.hidden=true}}
