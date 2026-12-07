@@ -31,13 +31,13 @@ language sql stable security definer set search_path = '' as $$
   select papel from public.perfis where user_id = auth.uid()
 $$;
 
--- leitura: financeiro (fin) e dados privados (funcionários, escala, preços) só para o admin
+-- leitura: financeiro (fin), orçamentos e dados privados (funcionários, escala, preços) só para o admin
 create or replace function app.pode_ler(p_col text, p_id text) returns boolean
 language sql stable security definer set search_path = '' as $$
   select case
     when app.meu_papel() = 'admin' then true
     when app.meu_papel() is null then false
-    when p_col in ('fin', 'privado') then false
+    when p_col in ('fin', 'privado', 'orcamentos') then false
     when p_col in ('lanc', 'equipe') then p_id = auth.uid()::text
     else true
   end
