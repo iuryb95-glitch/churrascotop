@@ -89,12 +89,12 @@ function render(){
  document.body.classList.toggle('adm',ADM);document.body.classList.toggle('comprador',COMP);if(COMP&&st.view!=='compras')st.view='compras';if(ADM){$('#k3').textContent=brl(fut.reduce((a,r)=>a+Math.max(0,saldo(r)),0));$('#k5').textContent=brl(ativos().reduce((a,r)=>a+pago(r),0))}
  const P=pendencias(),pc=P.slice(0,3).reduce((a,p)=>a+p.r.length,0)+P[4].r.length+P[5].r.length+P[6].r.length+P[7].r.length+P[8].r.length;
  $('#k4').textContent=pc;$('#pb').textContent=pc;$('#k4b').classList.toggle('hot',pc>0);
- document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.view));
+ const FINV=['financeiro','contas','receber','cartoes'],fv=FINV.includes(st.view);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.view||(fv&&b.dataset.v==='financeiro')));if(fv){document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===st.view));try{localStorage.setItem('fsub',st.view)}catch{}}
  ['painel','agenda','lista','orcamentos','pendencias','financeiro','contas','cartoes','receber','cozinha','escala','compras','ajustes'].forEach(v=>$('#v-'+v).hidden=v!==st.view);$('#pgTit').textContent=TIT[st.view]||'';$('#pb').classList.toggle('on',pc>0);
  $('#novo').hidden=!canWrite;
  if(st.view==='painel')renderPainel(P,pc);if(st.view==='agenda')renderCal();if(st.view==='lista')renderLista();if(st.view==='pendencias')renderPend(P);if(st.view==='cozinha')renderCoz();if(st.view==='compras')renderCp();if(st.view==='financeiro')renderFin();if(st.view==='escala')renderEsc();if(st.view==='orcamentos')renderOrc();if(st.view==='contas')renderContas();if(st.view==='cartoes')renderCartoes();if(st.view==='receber')renderVendas();if(st.view==='ajustes'&&ADM){renderMet();renderAdc();renderPrc();renderEq()}if(st.view==='ajustes'){$('#cfgCap').value=cfg.capacidade;$('#cfgPix').value=cfg.pix||'34.911.401/0001-15';$('#cfgTel').value=cfg.telBuffet||''}
 }
-const TIT={painel:'Painel',agenda:'Agenda',lista:'Eventos',orcamentos:'Orçamentos',pendencias:'Pendências',financeiro:'Financeiro',contas:'Contas a pagar',cartoes:'Cartões · limite disponível',receber:'A receber · vendas',cozinha:'Cozinha da semana',escala:'Equipe',compras:'Compras',ajustes:'Ajustes e backup'};
+const TIT={painel:'Painel',agenda:'Agenda',lista:'Eventos',orcamentos:'Orçamentos',pendencias:'Pendências',financeiro:'Financeiro',contas:'Financeiro',cartoes:'Financeiro',receber:'Financeiro',cozinha:'Cozinha da semana',escala:'Equipe',compras:'Compras',ajustes:'Ajustes e backup'};
 const MESC=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function renderPainel(P,pc){const t=today(),td=parse(t),fut=ativos().filter(r=>r.data>=t).sort((a,b)=>(a.data+(a.turno==='JANTAR'?1:0)).localeCompare(b.data+(b.turno==='JANTAR'?1:0)));
  {const h=td.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#pnHoje').textContent=h[0].toUpperCase()+h.slice(1)}
@@ -501,7 +501,7 @@ $('#cpCopy').onclick=async()=>{if(!CAT)return;const o=[`*Lista de compras – ${
  try{await navigator.clipboard.writeText(o.join('\n'));$('#cpMsg').textContent='Lista copiada. Cole no WhatsApp.';toast('Lista copiada.')}catch{toast('Não consegui copiar aqui.')}};
 
 /* ---------- eventos da página ---------- */
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;document.body.classList.remove('menu-on')});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{let h=b.dataset.v;if(h==='financeiro'){try{h=localStorage.getItem('fsub')||h}catch{}if(!['financeiro','contas','receber','cartoes'].includes(h))h='financeiro'}location.hash=h;document.body.classList.remove('menu-on')});
 $('#menuBtn').onclick=()=>document.body.classList.toggle('menu-on');$('#sideBg').onclick=()=>document.body.classList.remove('menu-on');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}const v=e.target.closest('[data-ev]');if(v)openFicha(v.dataset.ev)});document.addEventListener('keydown',e=>{const v=e.target.closest&&e.target.closest('[data-ev]');if(v&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFicha(v.dataset.ev)}});
 const route=()=>{const h=location.hash.slice(1);st.view=COMP?'compras':['painel','agenda','lista','orcamentos','pendencias','financeiro','contas','cartoes','receber','cozinha','escala','compras','ajustes'].includes(h)?h:'painel';render()};addEventListener('hashchange',route);
@@ -705,7 +705,7 @@ function vdCobrar(id){const v=(VD.lista||[]).find(x=>x.id===id);if(!v)return;con
  window.open(wa?WAU(wa,t):'https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');if(!wa)toast('Escolha o contato no WhatsApp. Cadastre o número na venda para abrir direto.')}
 
 $('#ctPrev').onclick=()=>{st.ctm=mesAdd(st.ctm||mesK(today()),-1);renderContas()};$('#ctNext').onclick=()=>{st.ctm=mesAdd(st.ctm||mesK(today()),1);renderContas()};$('#ctHoje').onclick=()=>{st.ctm=mesK(today());renderContas()};
-$('#ctNova').onclick=()=>openConta();$('#ccNovo').onclick=()=>openCartao();$('#vdNova').onclick=()=>openVenda();
+document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.fs});$('#ctNova').onclick=()=>openConta();$('#ccNovo').onclick=()=>openCartao();$('#vdNova').onclick=()=>openVenda();
 $('#ctL').addEventListener('click',async e=>{const p=e.target.closest('[data-ctp]');if(p){const k=st.ctm,id=p.dataset.ctp,m={...((CT.pagos||{})[k]||{})};if(m[id])delete m[id];else m[id]=true;CT={...CT,pagos:{...(CT.pagos||{}),[k]:m}};renderContas();await fgrava('contas',CT);return}const ed=e.target.closest('[data-cte]');if(ed)openConta(ed.dataset.cte)});
 $('#ccL').addEventListener('click',e=>{const b=e.target.closest('[data-cce]');if(b)openCartao(b.dataset.cce)});
 $('#vdL').addEventListener('click',e=>{const a=e.target.closest('[data-vdp]'),w=e.target.closest('[data-vdw]'),ed=e.target.closest('[data-vde]');if(a)openVdPag(a.dataset.vdp);else if(w)vdCobrar(w.dataset.vdw);else if(ed)openVenda(ed.dataset.vde)});
