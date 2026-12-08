@@ -101,7 +101,7 @@
 <section id="v-pendencias" hidden><div id="pend"></div></section>
 
 <section id="v-contas" hidden>
-  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button></div>
+  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button><button class="chipb" type="button" data-fs="pessoal">Pessoal</button></div>
   <div class="fn-h"><button class="btn s" id="ctPrev" type="button" aria-label="Mês anterior">‹</button><h2 id="ctTit"></h2><button class="btn s" id="ctNext" type="button" aria-label="Próximo mês">›</button><button class="btn s" id="ctHoje" type="button">Mês atual</button><button class="btn p" id="ctNova" type="button" style="margin-left:auto">Nova conta</button></div>
   <div class="fxs" id="ctK"></div>
   <div id="ctAl" class="fs" style="margin:0 0 14px"></div>
@@ -110,22 +110,32 @@
 </section>
 
 <section id="v-cartoes" hidden>
-  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button></div>
+  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button><button class="chipb" type="button" data-fs="pessoal">Pessoal</button></div>
   <div class="acts" style="justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:10px"><p class="lh" style="margin:0">Quanto de limite ainda tem livre em cada cartão. É só para acompanhar: não soma nas contas do mês. As faturas ficam em Contas a pagar.</p><button class="btn p" id="ccNovo" type="button">Novo cartão</button></div>
   <div class="fxs" id="ccK"></div>
   <div class="ccg" id="ccL"></div>
 </section>
 
 <section id="v-receber" hidden>
-  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button></div>
+  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button><button class="chipb" type="button" data-fs="pessoal">Pessoal</button></div>
   <div class="acts" style="justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:10px"><p class="lh" style="margin:0">Pessoas pagando em parcelas o que você vendeu. Fica separado do faturamento dos eventos.</p><button class="btn p" id="vdNova" type="button">Nova venda</button></div>
   <div class="fxs" id="vdK"></div>
   <div class="card fl" id="vdL"></div>
   <p class="lh">Quem passar do dia do vencimento sem pagamento registrado no mês aparece em vermelho como atrasado.</p>
 </section>
 
+<section id="v-pessoal" hidden>
+  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button><button class="chipb" type="button" data-fs="pessoal">Pessoal</button></div>
+  <div class="alert" style="margin-bottom:12px">Contas pessoais: ficam só aqui e não entram em nenhum valor do buffet.</div>
+  <div class="fn-h"><button class="btn s" id="psPrev" type="button" aria-label="Mês anterior">‹</button><h2 id="psTit"></h2><button class="btn s" id="psNext" type="button" aria-label="Próximo mês">›</button><button class="btn s" id="psHoje" type="button">Mês atual</button><button class="btn p" id="psNova" type="button" style="margin-left:auto">Nova conta</button></div>
+  <div class="fxs" id="psK"></div>
+  <div id="psAl" class="fs" style="margin:0 0 14px"></div>
+  <div class="card fl" id="psL"></div>
+  <p class="lh">Toque em "Pagar" para marcar como paga (toque de novo para desfazer). Toque no nome para editar. Use ‹ › para ver os meses anteriores.</p>
+</section>
+
 <section id="v-financeiro" hidden>
-  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button></div>
+  <div class="filt fsub" role="tablist" aria-label="Partes do financeiro"><button class="chipb" type="button" data-fs="financeiro">Eventos</button><button class="chipb" type="button" data-fs="contas">Contas a pagar</button><button class="chipb" type="button" data-fs="receber">A receber</button><button class="chipb" type="button" data-fs="cartoes">Cartões</button><button class="chipb" type="button" data-fs="pessoal">Pessoal</button></div>
   <div class="fn-h"><button class="btn s" id="fnPrev" type="button" aria-label="Período anterior">‹</button><h2 id="fnTit"></h2><button class="btn s" id="fnNext" type="button" aria-label="Próximo período">›</button><button class="btn s" id="fnHoje" type="button">Atual</button></div>
   <div class="filt" id="fnP"><button class="chipb" data-p="semana" type="button">Semana</button><button class="chipb" data-p="mes" type="button">Mês</button><button class="chipb" data-p="tri" type="button">Trimestre</button><button class="chipb" data-p="sem" type="button">Semestre</button><button class="chipb" data-p="ano" type="button">Ano</button><button class="chipb" data-p="per" type="button">Escolher datas</button></div>
   <div class="f2" id="fnDt" style="max-width:420px;margin-top:8px"><label id="fnDaL">De<input type="date" id="fnDa"></label><label id="fnDbL">Até<input type="date" id="fnDb"></label></div>
